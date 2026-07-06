@@ -1,0 +1,60 @@
+classDiagram
+    class Task {
+        +title: str
+        +duration_minutes: int
+        +time: str
+        +priority: str
+        +description: str
+        +frequency: str
+        +completed: bool
+        +category: str
+        +deadline: datetime|None
+        +created_at: datetime
+        +mark_complete()
+        +is_urgent() bool
+        +matches_availability(window) bool
+        +to_display_row() dict
+    }
+
+    class Pet {
+        +name: str
+        +species: str
+        +age: int
+        +needs: List[Task]
+        +add_need(need)
+        +remove_need(need)
+        +describe() str
+    }
+
+    class Owner {
+        +name: str
+        +pets: List[Pet]
+        +availability: List[tuple[datetime, datetime]]
+        +preferences: dict
+        +add_pet(pet)
+        +remove_pet(pet)
+        +update_preferences(preferences)
+        +all_tasks() List[Task]
+        +sort_tasks_by_time(tasks) List[Task]
+        +filter_tasks(completed, pet_name) List[Task]
+        +is_available(start_time, duration) bool
+        +describe() str
+    }
+
+    class Scheduler {
+        +owner: Owner
+        +tasks: List[Task]
+        +constraints: dict
+        +_priority_value(priority) int
+        +generate_plan(window) List[Task]
+        +sort_tasks(tasks) List[Task]
+        +filter_tasks(window) List[Task]
+        +detect_time_conflicts(tasks) str|None
+        +resolve_conflicts(tasks, window) List[Task]
+        +explain_plan(window) str
+    }
+
+    Pet "1" --> "0..*" Task : owns
+    Owner "1" --> "0..*" Pet : has
+    Scheduler "1" --> "1" Owner : plans for
+    Scheduler "1" --> "0..*" Task : evaluates
